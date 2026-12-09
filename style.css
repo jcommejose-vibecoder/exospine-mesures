@@ -1,270 +1,295 @@
 /*
-  style.css — L'APPARENCE DU SITE
+  style.css — L'APPARENCE DU SITE (style « mémoire de thèse »)
   Chaque bloc dit : « pour tel élément de la page, applique tel style ».
+
+  Principes : police Computer Modern (celle de LaTeX), une feuille blanche façon papier,
+  du noir, des filets fins, des tableaux à la manière de LaTeX (filets épais en haut et
+  en bas, rien entre les lignes), des figures numérotées, peu de couleur.
+  La police est hébergée dans le site (lib/cmu/, licence OFL) : rien n'est chargé ailleurs.
 */
 
-/* Les couleurs du site, définies une seule fois ici pour pouvoir les changer facilement.
-   Le vert reprend celui du kit patient V8 (#62BD8A). */
-:root {
-  --vert: #62BD8A;
-  --vert-fonce: #439B69;
-  --texte: #1f2a24;
-  --texte-doux: #5b6660;
-  --fond: #f4f7f5;
-  --carte: #ffffff;
-}
+/* ---------- La police LaTeX (Computer Modern Unicode) ---------- */
+@font-face { font-family: "CMU Serif"; src: url("lib/cmu/cmu-serif-500-roman.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("lib/cmu/cmu-serif-500-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("lib/cmu/cmu-serif-700-roman.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("lib/cmu/cmu-serif-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "CMU Typewriter"; src: url("lib/cmu/cmu-typewriter-text-500-roman.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
-/* Les mêmes couleurs, adaptées quand l'ordinateur est en mode sombre */
+/* ---------- Les couleurs, définies une seule fois ---------- */
+:root {
+  --encre: #161616;          /* le texte */
+  --encre-douce: #555555;    /* légendes, textes secondaires */
+  --filet: #161616;          /* les traits des tableaux */
+  --filet-fin: #d6d4cf;      /* traits discrets */
+  --papier: #ffffff;         /* la feuille */
+  --bureau: #ecebe7;         /* autour de la feuille */
+  --teinte: #f6f5f1;         /* fond des encadrés */
+  --accent: #2f6b4a;         /* vert sombre (rappel du vert du kit V8) : liens, avancement */
+  --rouge: #a52a2a;
+  --orange: #9a5b00;
+  --police: "CMU Serif", "Latin Modern Roman", "Computer Modern", Georgia, serif;
+  --police-machine: "CMU Typewriter", "Latin Modern Mono", Menlo, monospace;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --texte: #e8efea;
-    --texte-doux: #a3b0a8;
-    --fond: #141a17;
-    --carte: #1e2622;
+  :root:not([data-theme="light"]) {
+    --encre: #e9e6df; --encre-douce: #a9a59c; --filet: #e9e6df; --filet-fin: #3a3936;
+    --papier: #1c1c1b; --bureau: #121211; --teinte: #262624; --accent: #8cc7a3;
+    --rouge: #e08080; --orange: #e0a95a;
   }
 }
+:root[data-theme="dark"] {
+  --encre: #e9e6df; --encre-douce: #a9a59c; --filet: #e9e6df; --filet-fin: #3a3936;
+  --papier: #1c1c1b; --bureau: #121211; --teinte: #262624; --accent: #8cc7a3;
+  --rouge: #e08080; --orange: #e0a95a;
+}
 
-/* Toute la page : police du système, fond, contenu centré */
+*, *::before, *::after { box-sizing: border-box; }   /* la marge intérieure est comprise dans la largeur */
+
+/* ---------- La page et la feuille ---------- */
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  align-items: flex-start;   /* la carte commence en haut (elle peut être longue) */
-  justify-content: center;
-  padding: 32px 16px;
-  box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--fond);
-  color: var(--texte);
+  padding: 40px 16px;
+  font-family: var(--police);
+  font-size: 18px;
+  line-height: 1.5;
+  background: var(--bureau);
+  color: var(--encre);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Le cadre blanc au centre */
-.carte {
-  background: var(--carte);
-  border-radius: 16px;
-  padding: 32px;
-  max-width: 480px;
-  width: 100%;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-  border-top: 6px solid var(--vert);
+.carte {                       /* la feuille de papier */
+  max-width: 780px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 56px 64px 40px;
+  background: var(--papier);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 28px rgba(0, 0, 0, 0.06);
 }
 
-.surtitre {
-  margin: 0;
-  color: var(--vert-fonce);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.8rem;
-}
+p, li { hyphens: auto; -webkit-hyphens: auto; }
+p { margin: 0 0 0.8em; text-align: justify; }
+strong { font-weight: 700; }
+a { color: var(--accent); }
 
+/* ---------- Titres ---------- */
 h1 {
-  margin: 8px 0 16px;
+  font-weight: 400;
   font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.9em;
+  padding-bottom: 0.35em;
+  border-bottom: 0.5px solid var(--filet);
 }
+h2 { font-weight: 700; font-size: 1.15rem; margin: 1.8em 0 0.5em; }
 
-.verification {
-  color: var(--texte-doux);
-  font-size: 0.9rem;
+/* Accueil : comme une page de titre */
+.surtitre {
+  margin: 0 0 0.6em;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--encre-douce);
+  text-align: center;
 }
+[data-ecran="accueil"] h1 {
+  text-align: center;
+  font-size: 2.3rem;
+  border-top: 1.5px solid var(--filet);
+  border-bottom: 1.5px solid var(--filet);
+  padding: 0.45em 0;
+  margin-bottom: 1.4em;
+}
+.resume { margin: 0 2.5em 1.4em; font-size: 0.95em; }
+.resume-titre { display: block; text-align: center; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3em; }
 
-/* ---------- Étape 1 : bouton, état, résultats ---------- */
+ul { padding-left: 1.4em; margin: 0 0 0.8em; }
+li { margin: 0.15em 0; }
+li::marker { color: var(--encre-douce); }
+hr { border: none; border-top: 0.5px solid var(--filet); margin: 2em 0 1em; }
 
-.carte { max-width: 720px; }
-
-h2 { font-size: 1.1rem; margin: 24px 0 8px; }
-
-/* Le gros bouton vert */
+/* ---------- Boutons : rectangulaires, petites capitales ---------- */
 .bouton {
   font: inherit;
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: #fff;
-  background: var(--vert-fonce);
-  border: none;
-  border-radius: 10px;
-  padding: 12px 24px;
+  font-size: 1rem;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--papier);
+  background: var(--encre);
+  border: 1px solid var(--encre);
+  border-radius: 0;
+  padding: 0.5em 1.4em;
   cursor: pointer;
-  margin-top: 8px;
+  margin-top: 0.5em;
 }
-.bouton:hover { background: var(--vert); }
-.bouton:disabled { opacity: 0.5; cursor: wait; }
+.bouton:hover { background: var(--accent); border-color: var(--accent); }
+.bouton:disabled { opacity: 0.35; cursor: not-allowed; }
+.bouton:disabled:hover { background: var(--encre); border-color: var(--encre); }
+.bouton.secondaire { background: transparent; color: var(--encre); display: inline-block; text-decoration: none; }
+.bouton.secondaire:hover { background: var(--teinte); color: var(--encre); border-color: var(--encre); }
+.ecran > .bouton { margin-top: 1.4em; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.8em; }
 
-.etat { min-height: 1.5em; font-weight: 500; }
-
-/* Les 4 chiffres clés, en grille (2 colonnes, 1 seule sur téléphone) */
-.chiffres {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-  margin: 16px 0 0;
-}
-.chiffres div { background: var(--fond); border-radius: 10px; padding: 12px; }
-.chiffres dt { font-size: 0.8rem; color: var(--texte-doux); }
-.chiffres dd { margin: 4px 0 0; font-size: 1.2rem; font-weight: 600; }
-
-/* Le tableau des mesures (défile horizontalement sur petit écran) */
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; display: block; overflow-x: auto; }
-th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid rgba(127, 127, 127, 0.25); white-space: nowrap; }
-th { color: var(--texte-doux); font-weight: 600; }
-td:nth-child(3), td:nth-child(4) { font-variant-numeric: tabular-nums; }
-
-ul { padding-left: 20px; font-size: 0.9rem; }
-
-/* ---------- Étape 2 : réglages avancés et images annotées ---------- */
-
-.reglages { margin: 16px 0 8px; font-size: 0.9rem; }
-.reglages summary { cursor: pointer; color: var(--texte-doux); font-weight: 600; }
-.reglages label { display: block; margin-top: 12px; }
-.reglages input, .reglages select {
-  display: block; margin-top: 4px; font: inherit; padding: 6px 8px;
-  border-radius: 8px; border: 1px solid rgba(127, 127, 127, 0.4);
-  background: var(--carte); color: var(--texte);
-}
-.reglages small { display: block; color: var(--texte-doux); margin-top: 2px; }
-
-.aide { font-size: 0.9rem; color: var(--texte-doux); margin-top: 0; }
-
-/* Les deux images côte à côte (l'une sous l'autre sur téléphone) */
-.images { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.images figure { margin: 0; }
-.images img { width: 100%; height: auto; border-radius: 10px; display: block; background: var(--fond); }
-.images figcaption { text-align: center; font-size: 0.85rem; color: var(--texte-doux); margin-top: 4px; }
-
-/* ---------- Étape 3 : zones d'import des photos ---------- */
-
-.depots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 8px; }
-
-/* Une zone d'import : cadre en pointillés, cliquable */
-.depot {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  min-height: 180px; padding: 16px; text-align: center; cursor: pointer;
-  border: 2px dashed rgba(127, 127, 127, 0.45); border-radius: 12px;
-  background: var(--fond); transition: border-color 0.15s, background 0.15s;
-}
-.depot:hover, .depot.survol { border-color: var(--vert); }
-.depot.survol { background: rgba(98, 189, 138, 0.12); }
-.depot.rempli { border-style: solid; border-color: var(--vert); }
-.depot-titre { font-weight: 600; }
-.depot-info { font-size: 0.85rem; color: var(--texte-doux); word-break: break-word; }
-.apercu { max-width: 100%; max-height: 220px; border-radius: 8px; }
-
-/* Bouton discret qui ressemble à un lien */
-.lien {
-  font: inherit; font-size: 0.9rem; background: none; border: none; padding: 0;
-  color: var(--vert-fonce); text-decoration: underline; cursor: pointer;
+.lien {                         /* bouton discret qui ressemble à un lien */
+  font: inherit; font-style: italic; background: none; border: none; padding: 0;
+  color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
 }
 .lien:disabled { opacity: 0.5; cursor: wait; }
 
-/* Mesures hors plage ou manquantes, messages d'alerte : en rouge */
-tr.hors-plage td, tr.manquante td, li.alerte { color: #d03a3a; }
-tr.hors-plage td:nth-child(3)::after { content: " ⚠"; }
+.etat { min-height: 1.5em; }
+.etat-moteur { font-size: 0.85rem; font-style: italic; color: var(--encre-douce); min-height: 1.2em; }
+.aide, .legende { font-size: 0.9rem; color: var(--encre-douce); }
 
-/* ---------- Contrôle du plan de pose ---------- */
-
-.pastille { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 4px; vertical-align: -0.05em; border: 1px solid rgba(0, 0, 0, 0.25); }
-.controle-ok { color: var(--vert-fonce); font-size: 0.9rem; margin: 16px 0 0; }
-.controle-ko {
-  margin: 16px 0 0; padding: 12px 16px; border-radius: 10px;
-  background: rgba(208, 58, 58, 0.08); border: 2px solid #d03a3a; font-size: 0.9rem;
+/* ---------- Barre d'avancement : un filet fin ---------- */
+.avancement { margin-bottom: 2em; }
+.avancement-haut {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-variant: small-caps; letter-spacing: 0.06em; font-size: 0.9rem; color: var(--encre-douce);
 }
-.controle-ko p { margin: 6px 0; }
-.controle-titre { color: #d03a3a; font-weight: 700; font-size: 1rem; }
-.controle-ko tr.ecart td { color: #d03a3a; font-weight: 600; }
-.controle-ko table { display: table; }                      /* pas de défilement : le texte passe à la ligne */
-.controle-ko th, .controle-ko td { white-space: normal; padding: 6px 6px; }
-.controle-ko td:last-child { white-space: nowrap; }
-
-/* ---------- Étape 4 : consignes pour l'opérateur ---------- */
-
-.consigne {
-  border-left: 5px solid var(--texte-doux); background: var(--fond);
-  border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 0.9rem;
-}
-.consigne p { margin: 4px 0; }
-.consigne-titre { font-weight: 700; font-size: 1rem; }
-.consigne-meta { font-size: 0.8rem; color: var(--texte-doux); }
-.consigne-source { font-size: 0.75rem; color: var(--texte-doux); font-style: italic; }
-.consigne.bloquant { border-left-color: #d03a3a; }
-.consigne.bloquant .consigne-titre { color: #d03a3a; }
-.consigne.verifier { border-left-color: #e08a00; }
-.consigne.verifier .consigne-titre { color: #b56f00; }
-.consigne.ok { border-left-color: var(--vert); }
-.consigne.ok .consigne-titre { color: var(--vert-fonce); }
-
-.bruts { margin-top: 24px; font-size: 0.9rem; }
-.bruts summary { cursor: pointer; color: var(--texte-doux); font-weight: 600; }
-.controle-manque { color: #b56f00; }
-
-/* ---------- Étape 5 : patient et export ---------- */
-
-.patient { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 0; }
-.patient label { font-size: 0.9rem; font-weight: 600; }
-.patient input {
-  display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-weight: 400;
-  padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(127, 127, 127, 0.45);
-  background: var(--carte); color: var(--texte);
-}
-.export { margin-top: 24px; padding: 16px; border-radius: 12px; background: var(--fond); }
-.export h2 { margin-top: 0; }
-.nom-fichier { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; word-break: break-all; }
-.apercu-csv { margin-top: 12px; font-size: 0.85rem; }
-.apercu-csv summary { cursor: pointer; color: var(--texte-doux); }
-.apercu-csv pre { background: var(--carte); padding: 10px; border-radius: 8px; overflow-x: auto; }
-
-/* ---------- Étape 6 : parcours en écrans ---------- */
-
-/* Barre d'avancement en haut de la carte */
-.avancement { margin-bottom: 16px; }
-.avancement-haut { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--texte-doux); }
-.retour { font: inherit; background: none; border: none; color: var(--vert-fonce); cursor: pointer; padding: 4px 0; font-weight: 600; }
+.retour { font: inherit; font-variant: small-caps; background: none; border: none; color: var(--encre); cursor: pointer; padding: 4px 0; }
+.retour:hover { color: var(--accent); }
 .retour[hidden] { visibility: hidden; display: inline; }
-.barre { height: 6px; background: var(--fond); border-radius: 3px; margin-top: 6px; overflow: hidden; }
-.barre-remplie { height: 100%; background: var(--vert); width: 0; transition: width 0.3s; }
+.barre { height: 1px; background: var(--filet-fin); margin-top: 6px; }
+.barre-remplie { height: 3px; margin-top: -1px; background: var(--encre); width: 0; transition: width 0.3s; }
 
-.ecran h1 { margin-top: 0; }
-.ecran > .bouton { margin-top: 20px; }
-
-/* Bouton secondaire (contour vert) — fonctionne aussi pour un lien <a> */
-.bouton.secondaire { background: transparent; color: var(--vert-fonce); border: 2px solid var(--vert); display: inline-block; text-decoration: none; }
-.bouton.secondaire:hover { background: rgba(98, 189, 138, 0.12); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-
-/* Illustrations du guide (fond transparent, texte foncé : fond blanc même en mode sombre) */
-.illustration { margin: 12px 0 4px; background: #fff; border-radius: 10px; padding: 8px; }
-.illustration img { display: block; max-width: 100%; height: auto; margin: 0 auto; max-height: 360px; }
-.legende { font-size: 0.85rem; color: var(--texte-doux); margin-top: 4px; }
+/* ---------- Tableaux à la manière de LaTeX (booktabs) ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  display: table;                /* dans un cadre .tableau-defile, il défile sur petit écran */
+  margin: 0.6em 0 1em;
+  border-top: 1.5px solid var(--filet);
+  border-bottom: 1.5px solid var(--filet);
+}
+thead th { border-bottom: 0.75px solid var(--filet); }
+th, td { text-align: left; padding: 5px 12px 5px 0; white-space: nowrap; vertical-align: baseline; }
+th { font-weight: 700; }
+td:nth-child(3), td:nth-child(4) { font-variant-numeric: tabular-nums lining-nums; }
 
 /* Tableaux de gommettes : le texte passe à la ligne */
 .tableau-defile { overflow-x: auto; }
 table.gommettes { display: table; }
-table.gommettes td { white-space: normal; vertical-align: top; }
+table.gommettes td, table.gommettes th { white-space: normal; }
 table.gommettes td:first-child, table.gommettes td:nth-child(2) { white-space: nowrap; }
 
-.cases label { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; font-size: 0.95rem; cursor: pointer; }
-.cases input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--vert-fonce); flex-shrink: 0; }
+.pastille { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 5px; vertical-align: -0.02em; border: 0.5px solid rgba(0, 0, 0, 0.45); }
 
-.confidentiel { background: rgba(98, 189, 138, 0.12); border-radius: 10px; padding: 10px 14px; font-size: 0.95rem; }
-.important { background: rgba(224, 138, 0, 0.12); border-left: 5px solid #e08a00; border-radius: 8px; padding: 10px 14px; }
-.etat-moteur { font-size: 0.85rem; color: var(--texte-doux); min-height: 1.2em; }
+/* Mesures hors plage ou manquantes, messages d'alerte */
+tr.hors-plage td, tr.manquante td, li.alerte { color: var(--rouge); }
+tr.hors-plage td:nth-child(3)::after { content: " ⚠\FE0E"; }
 
-.ecran .depot { margin: 16px 0 0; min-height: 200px; }
+/* ---------- Figures numérotées (Figure 1, Figure 2…) ---------- */
+main { counter-reset: figure; }
+figure { margin: 1.2em 0; counter-increment: figure; }
+figcaption { font-size: 0.9rem; color: var(--encre-douce); margin-top: 0.5em; text-align: center; }
+figcaption::before { content: "Figure " counter(figure) ". "; font-weight: 700; color: var(--encre); }
 
-/* Sablier animé pendant l'analyse */
-.sablier { width: 48px; height: 48px; margin: 24px auto; border-radius: 50%;
-           border: 5px solid var(--fond); border-top-color: var(--vert); animation: tourne 1s linear infinite; }
+/* Illustrations du guide : fond blanc même en mode sombre (dessins sur fond transparent) */
+.illustration img { display: block; max-width: 100%; height: auto; margin: 0 auto; max-height: 360px; background: #fff; padding: 8px; border: 0.5px solid var(--filet-fin); }
+
+/* Les deux images annotées par V8, côte à côte (l'une sous l'autre sur téléphone) */
+.images { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.images figure { margin: 0.4em 0; }
+.images img { width: 100%; height: auto; display: block; background: var(--teinte); border: 0.5px solid var(--filet-fin); }
+
+/* ---------- Encadrés (comme les environnements « Remarque » de LaTeX) ---------- */
+.confidentiel, .important {
+  margin: 1em 0; padding: 0.7em 1em; font-size: 0.95rem;
+  border: 0.5px solid var(--filet); background: var(--teinte);
+}
+.important { border-left: 3px solid var(--orange); }
+
+/* Consignes pour l'opérateur */
+.consigne { border-left: 2px solid var(--encre-douce); padding: 0.2em 0 0.2em 1em; margin: 0.9em 0; font-size: 0.95rem; }
+.consigne p { margin: 0.2em 0; }
+.consigne-titre { font-weight: 700; }
+.consigne-meta { font-size: 0.85rem; color: var(--encre-douce); }
+.consigne-source { font-size: 0.8rem; color: var(--encre-douce); font-style: italic; }
+.consigne.bloquant { border-left-color: var(--rouge); }
+.consigne.bloquant .consigne-titre { color: var(--rouge); }
+.consigne.verifier { border-left-color: var(--orange); }
+.consigne.verifier .consigne-titre { color: var(--orange); }
+.consigne.ok { border-left-color: var(--accent); }
+.consigne.ok .consigne-titre { color: var(--accent); }
+
+/* Contrôle du plan de pose */
+.controle-ok { color: var(--accent); font-size: 0.95rem; margin: 1em 0 0; }
+.controle-ko { margin: 1em 0 0; padding: 0.7em 1em; border: 1px solid var(--rouge); font-size: 0.95rem; }
+.controle-ko p { margin: 0.3em 0; }
+.controle-titre { color: var(--rouge); font-weight: 700; }
+.controle-ko tr.ecart td { color: var(--rouge); font-weight: 700; }
+.controle-ko table { display: table; }
+.controle-ko th, .controle-ko td { white-space: normal; padding-right: 8px; }
+.controle-ko td:last-child { white-space: nowrap; }
+.controle-manque { color: var(--orange); }
+
+/* ---------- Formulaires ---------- */
+.patient { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 1em 0 0; }
+.patient label { font-variant: small-caps; letter-spacing: 0.05em; }
+.patient input, .reglages input, .reglages select {
+  display: block; width: 100%; margin-top: 4px; font: inherit; font-variant: normal; letter-spacing: 0;
+  padding: 6px 2px; border: none; border-bottom: 1px solid var(--encre); border-radius: 0;
+  background: transparent; color: var(--encre);
+}
+.patient input:focus, .reglages input:focus, .reglages select:focus { outline: none; border-bottom: 2px solid var(--accent); }
+.reglages input, .reglages select { max-width: 260px; }
+
+.cases label { display: flex; gap: 10px; align-items: baseline; margin: 0.5em 0; cursor: pointer; }
+.cases input { width: 16px; height: 16px; accent-color: var(--encre); flex-shrink: 0; transform: translateY(2px); }
+
+details { margin: 1.2em 0; }
+summary { cursor: pointer; font-variant: small-caps; letter-spacing: 0.05em; color: var(--encre-douce); }
+summary:hover { color: var(--encre); }
+.reglages label { display: block; margin-top: 1em; font-size: 0.95rem; }
+.reglages small { display: block; color: var(--encre-douce); font-style: italic; margin-top: 2px; }
+
+/* ---------- Zones d'import des photos ---------- */
+.depot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 200px; margin: 1.2em 0 0; padding: 16px; text-align: center; cursor: pointer;
+  border: 1px dashed var(--encre-douce); background: var(--teinte);
+  transition: border-color 0.15s, background 0.15s;
+}
+.depot:hover, .depot.survol { border-color: var(--encre); }
+.depot.survol { background: var(--papier); }
+.depot.rempli { border-style: solid; border-color: var(--encre); }
+.depot-titre { font-variant: small-caps; letter-spacing: 0.05em; }
+.depot-info { font-size: 0.85rem; color: var(--encre-douce); font-style: italic; word-break: break-word; }
+.apercu { max-width: 100%; max-height: 220px; }
+
+/* ---------- Chiffres de l'analyse ---------- */
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 24px; margin: 1.2em 0 0; padding: 0.6em 0; border-top: 0.5px solid var(--filet); border-bottom: 0.5px solid var(--filet); }
+.chiffres dt { font-size: 0.85rem; color: var(--encre-douce); font-style: italic; }
+.chiffres dd { margin: 2px 0 0; font-size: 1.05rem; }
+
+.bruts ul { font-size: 0.9rem; }
+
+/* ---------- Export ---------- */
+.nom-fichier { font-family: var(--police-machine); font-size: 0.9rem; word-break: break-all; text-align: left; }
+.apercu-csv pre { font-family: var(--police-machine); font-size: 0.85rem; background: var(--teinte); padding: 10px 12px; border-left: 2px solid var(--filet); overflow-x: auto; }
+
+/* ---------- Analyse en cours ---------- */
+[data-ecran="analyse"] { text-align: center; }
+[data-ecran="analyse"] p { text-align: center; }
+.sablier { width: 40px; height: 40px; margin: 28px auto; border-radius: 50%;
+           border: 2px solid var(--filet-fin); border-top-color: var(--encre); animation: tourne 1s linear infinite; }
 @keyframes tourne { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sablier { animation-duration: 3s; } }
-[data-ecran="analyse"] { text-align: center; }
 
-hr { border: none; border-top: 1px solid rgba(127, 127, 127, 0.25); margin: 24px 0 8px; }
+/* ---------- Pied de page ---------- */
+.pied {
+  max-width: 780px; margin: 14px auto 0; text-align: center;
+  font-size: 0.8rem; color: var(--encre-douce); font-variant: small-caps; letter-spacing: 0.05em;
+}
 
 /* ---------- Téléphone : pas de débordement horizontal ---------- */
-*, *::before, *::after { box-sizing: border-box; }   /* la marge intérieure est comprise dans la largeur */
-.carte { min-width: 0; }
-table.gommettes th { white-space: normal; }
-@media (max-width: 520px) {
-  body { padding: 12px; }
-  .carte { padding: 20px 16px; border-radius: 12px; }
+@media (max-width: 600px) {
+  body { padding: 0; font-size: 17px; }
+  .carte { padding: 28px 16px 24px; box-shadow: none; }
   h1 { font-size: 1.6rem; }
+  [data-ecran="accueil"] h1 { font-size: 1.8rem; }
+  .resume { margin: 0 0 1.2em; }
+  p { text-align: left; }
+  .pied { padding: 0 16px 16px; }
 }

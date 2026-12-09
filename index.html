@@ -34,9 +34,12 @@
     <section class="ecran" data-ecran="accueil">
       <p class="surtitre">Projet Exospine</p>
       <h1>Mesures du dos par photo</h1>
-      <p>Ce site mesure les <strong>14 dimensions du corps</strong> dont la CAO a besoin pour ajuster l'exosquelette,
-         à partir de <strong>deux photos</strong> : une de dos et une de profil. Il utilise l'algorithme V8 du pôle Vision.</p>
-      <p class="confidentiel">🔒 Les photos et le nom du patient <strong>ne quittent pas cet appareil</strong> :
+      <div class="resume">
+        <span class="resume-titre">Résumé</span>
+        <p>Ce site mesure les <strong>14 dimensions du corps</strong> dont la CAO a besoin pour ajuster l'exosquelette,
+           à partir de <strong>deux photos</strong> : une de dos et une de profil. Il utilise l'algorithme V8 du pôle Vision.</p>
+      </div>
+      <p class="confidentiel"><strong>Confidentialité.</strong> Les photos et le nom du patient <strong>ne quittent pas cet appareil</strong> :
          l'analyse se fait dans le navigateur, rien n'est envoyé sur Internet ni conservé.</p>
       <h2>Matériel</h2>
       <ul>
@@ -54,15 +57,15 @@
       <h1>Préparer le kit et la pièce</h1>
 
       <h2>1. Imprimer le kit</h2>
-      <p><a class="bouton secondaire" href="kit/feuille_gommettes_V8.pdf" download>📄 Télécharger la feuille du kit (PDF)</a></p>
+      <p><a class="bouton secondaire" href="kit/feuille_gommettes_V8.pdf" download>Télécharger la feuille du kit (PDF)</a></p>
       <p>Imprimer en A4, <strong>taille réelle (100 %)</strong>, jamais « Ajuster à la page ».
          Le cercle de contrôle doit mesurer <strong>20 mm</strong> et le carré noir de la carte <strong>80 mm</strong>.
          Sinon, mesurer le carré noir à la règle et noter la valeur : elle se saisit à l'écran de vérification
          (« Réglages avancés »).</p>
 
       <h2>2. Installer la pièce</h2>
-      <figure class="illustration"><img src="kit/guide_installation.png" alt="Vue de dessus : la personne à 1 m du fond, la carte à côté d'elle dans son plan, le téléphone à environ 3 m"></figure>
-      <p class="legende">Vue de dessus : la personne à 1 m du fond, le téléphone à environ 3 m, la carte à côté d'elle, dans son plan.</p>
+      <figure class="illustration"><img src="kit/guide_installation.png" alt="Vue de dessus : la personne à 1 m du fond, la carte à côté d'elle dans son plan, le téléphone à environ 3 m">
+        <figcaption>Vue de dessus : la personne à 1 m du fond, le téléphone à environ 3 m, la carte à côté d'elle, dans son plan.</figcaption></figure>
       <ul>
         <li>Lumière douce et uniforme : pas de spot sur le côté, pas de contre-jour.</li>
         <li>Téléphone à hauteur du bassin, bien de face ; zoom léger plutôt que se rapprocher.</li>
@@ -70,8 +73,8 @@
       </ul>
 
       <h2>3. Coller les 9 gommettes du dos</h2>
-      <figure class="illustration"><img src="kit/guide_dos.png" alt="Emplacement des 9 gommettes du dos, GD1 à GD9"></figure>
-      <p class="legende">GD3, GD5 et GD7 à gauche sur la photo ; GD4, GD6 et GD8 en face, à droite.</p>
+      <figure class="illustration"><img src="kit/guide_dos.png" alt="Emplacement des 9 gommettes du dos, GD1 à GD9">
+        <figcaption>Emplacement des 9 gommettes du dos. GD3, GD5 et GD7 à gauche sur la photo ; GD4, GD6 et GD8 en face, à droite.</figcaption></figure>
       <div class="tableau-defile">
         <table class="gommettes">
           <thead><tr><th>Gommette</th><th>Couleur</th><th>Comment trouver le repère</th></tr></thead>
@@ -129,7 +132,8 @@
       <h1>Photo de profil</h1>
       <p class="important">Coller les 2 gommettes de profil <strong>seulement maintenant</strong>, après la photo de dos :
          sur le dos, le cyan serait pris pour une gommette bleue.</p>
-      <figure class="illustration"><img src="kit/guide_profil.png" alt="Emplacement des gommettes de profil GP1 et GP2"></figure>
+      <figure class="illustration"><img src="kit/guide_profil.png" alt="Emplacement des gommettes de profil GP1 et GP2">
+        <figcaption>Emplacement des gommettes de profil GP1 et GP2.</figcaption></figure>
       <div class="tableau-defile">
         <table class="gommettes">
           <thead><tr><th>Gommette</th><th>Couleur</th><th>Où</th></tr></thead>
@@ -177,11 +181,11 @@
       <div class="images">
         <figure>
           <a id="lien-dos" target="_blank"><img id="img-dos" alt="Photo de dos annotée par V8"></a>
-          <figcaption>Dos</figcaption>
+          <figcaption>Photo de dos annotée par V8.</figcaption>
         </figure>
         <figure>
           <a id="lien-profil" target="_blank"><img id="img-profil" alt="Photo de profil annotée par V8"></a>
-          <figcaption>Profil</figcaption>
+          <figcaption>Photo de profil annotée par V8.</figcaption>
         </figure>
       </div>
       <div class="actions">
@@ -190,10 +194,10 @@
       </div>
 
       <h2>Les 14 mesures</h2>
-      <table>
+      <div class="tableau-defile"><table>
         <thead><tr><th>Code</th><th>Variable CAO</th><th>Valeur</th><th class="col-attendu">Attendu (CSV de Lisa)</th></tr></thead>
         <tbody id="r-mesures"></tbody>
-      </table>
+      </table></div>
 
       <details class="reglages">
         <summary>Réglages avancés</summary>
@@ -244,6 +248,7 @@
       <button id="nouveau" class="bouton secondaire" type="button">Nouveau patient</button>
     </section>
   </main>
+  <footer class="pied">Projet Exospine · Pôle Vision · Algorithme V8 (L. Marino-Malaval)</footer>
 
   <script type="module" src="js/app.js"></script>
 </body>

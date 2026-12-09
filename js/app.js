@@ -268,7 +268,7 @@ function afficherResultats(r) {
     : "<li>Aucun message.</li>";
 
   // Ligne de bilan
-  let bilan = `✅ ${nbMesures}/14 mesures, rien à corriger.`;
+  let bilan = `✔ ${nbMesures}/14 mesures, rien à corriger.`;
   if (points.aVerifier) bilan = `⚠ ${nbMesures}/14 mesures, ${points.aVerifier} point(s) à vérifier (voir « À faire »).`;
   if (points.bloquants) bilan = `⛔ ${nbMesures}/14 mesures, photo à reprendre (voir « À faire »).`;
   if (!r.plan_conforme) bilan = `⚠ ${nbMesures}/14 mesures, mais les gommettes ne correspondent pas au kit V8. Résultats à ne pas utiliser.`;
@@ -290,7 +290,7 @@ function majNomFichier() {
   el("nom-fichier").textContent = !dernierResultat
     ? "Aucune analyse à exporter : analyser d'abord les photos."
     : identiteValide()
-      ? "📄 " + nomDuFichier(el("nom").value, el("prenom").value)
+      ? nomDuFichier(el("nom").value, el("prenom").value)
       : "Renseigner le nom et le prénom du patient (écran « Patient ») pour nommer le fichier.";
   el("telecharger").disabled = !dernierResultat || !identiteValide();
 }
