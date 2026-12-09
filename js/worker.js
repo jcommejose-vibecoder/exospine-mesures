@@ -44,7 +44,7 @@ async function charger() {
 
   dire("etape", { texte: "Chargement de V8…" });
   for (const fichier of ["V8.py", "rapide.py", "pont.py"]) {
-    const reponse = await fetch(new URL("../python/" + fichier, import.meta.url));
+    const reponse = await fetch(new URL("../python/" + fichier, import.meta.url), { cache: "no-cache" });   // toujours la dernière version publiée
     if (!reponse.ok) throw new Error("Fichier introuvable : python/" + fichier);
     pyodide.FS.writeFile("/home/pyodide/" + fichier, await reponse.text());
   }

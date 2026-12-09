@@ -9,13 +9,17 @@
     6 Analyse · 7 Vérification · 8 Export
   Chaque écran est une <section class="ecran" data-ecran="...">.
   Les textes de préparation sont repris du guide de pose du kit V8 (Lisa Marino-Malaval).
+
+  « ?v=3 » après style.css et les fichiers .js : numéro de version. À augmenter à chaque
+  mise en ligne (ici, dans js/app.js et js/moteur.js), pour que les navigateurs
+  rechargent les fichiers au lieu de garder l'ancienne version en mémoire.
 -->
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exospine — Mesures</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -250,6 +254,6 @@
   </main>
   <footer class="pied">Projet Exospine · Pôle Vision · Algorithme V8 (L. Marino-Malaval)</footer>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>
