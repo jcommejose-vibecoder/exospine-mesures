@@ -10,7 +10,7 @@
   Chaque écran est une <section class="ecran" data-ecran="...">.
   Les textes de préparation sont repris du guide de pose du kit V8 (Lisa Marino-Malaval).
 
-  « ?v=3 » après style.css et les fichiers .js : numéro de version. À augmenter à chaque
+  « ?v=4 » après style.css et les fichiers .js : numéro de version. À augmenter à chaque
   mise en ligne (ici, dans js/app.js et js/moteur.js), pour que les navigateurs
   rechargent les fichiers au lieu de garder l'ancienne version en mémoire.
 -->
@@ -19,10 +19,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exospine — Mesures</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
+  <!-- Fond vivant : trois formes floues qui bougent lentement (décor, ignoré par les lecteurs d'écran) -->
+  <div class="fond" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="marque">
+    <span class="marque-nom"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="degrade-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14d3b4"/><stop offset=".55" stop-color="#62bd8a"/><stop offset="1" stop-color="#7b6cff"/></linearGradient></defs>
+          <rect x="9" y="2.5" width="14" height="5" rx="2.5" fill="url(#degrade-logo)"/>
+          <rect x="8" y="9.5" width="16" height="5.5" rx="2.75" fill="url(#degrade-logo)" opacity=".9"/>
+          <rect x="7.5" y="17" width="17" height="5.5" rx="2.75" fill="url(#degrade-logo)" opacity=".8"/>
+          <rect x="9" y="24.5" width="14" height="5" rx="2.5" fill="url(#degrade-logo)" opacity=".7"/>
+        </svg>exospine</span>
+    <span class="marque-etiquette">Mesures · V8</span>
+  </header>
+
   <main class="carte">
 
     <!-- Barre d'avancement (cachée sur l'accueil) -->
@@ -36,15 +50,19 @@
 
     <!-- ===================================================== 1. ACCUEIL -->
     <section class="ecran" data-ecran="accueil">
-      <p class="surtitre">Projet Exospine</p>
-      <h1>Mesures du dos par photo</h1>
+      <p class="surtitre"><span class="point-vivant"></span>Projet Exospine · Pôle Vision</p>
+      <h1>Mesures du dos <span class="degrade">par photo</span></h1>
       <div class="resume">
-        <span class="resume-titre">Résumé</span>
         <p>Ce site mesure les <strong>14 dimensions du corps</strong> dont la CAO a besoin pour ajuster l'exosquelette,
            à partir de <strong>deux photos</strong> : une de dos et une de profil. Il utilise l'algorithme V8 du pôle Vision.</p>
       </div>
-      <p class="confidentiel"><strong>Confidentialité.</strong> Les photos et le nom du patient <strong>ne quittent pas cet appareil</strong> :
-         l'analyse se fait dans le navigateur, rien n'est envoyé sur Internet ni conservé.</p>
+      <ul class="puces">
+        <li><strong>14</strong> mesures</li>
+        <li><strong>2</strong> photos</li>
+        <li><strong>100 %</strong> dans le navigateur</li>
+      </ul>
+      <p class="confidentiel"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><strong>Confidentialité.</strong> Les photos et le nom du patient <strong>ne quittent pas cet appareil</strong> :
+         l'analyse se fait dans le navigateur, rien n'est envoyé sur Internet ni conservé.</span></p>
       <h2>Matériel</h2>
       <ul>
         <li>La feuille du kit imprimée à 100 % (page 1 : gommettes, page 2 : carte A1 collée sur un carton).</li>
@@ -164,7 +182,7 @@
     <!-- ===================================================== 6. ANALYSE -->
     <section class="ecran" data-ecran="analyse" hidden>
       <h1>Analyse en cours</h1>
-      <div class="sablier" aria-hidden="true"></div>
+      <div class="cellule" aria-hidden="true"><span></span><span></span><span></span></div>
       <p id="etat-analyse" class="etat" aria-live="polite"></p>
       <p class="aide">Cela prend en général de 5 à 30 secondes. Ne pas fermer la page.</p>
     </section>
@@ -254,6 +272,6 @@
   </main>
   <footer class="pied">Projet Exospine · Pôle Vision · Algorithme V8 (L. Marino-Malaval)</footer>
 
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

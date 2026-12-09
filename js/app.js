@@ -9,10 +9,10 @@
 //   6. affichage des résultats (contrôle, consignes, images, mesures)
 //   7. export CSV et nouveau patient                  8. mode démonstration
 
-import { preparerMoteur, analyserPhotos } from "./moteur.js?v=3";
-import { preparerPhoto } from "./photos.js?v=3";
-import { construireConsignes } from "./consignes.js?v=3";
-import { nettoyer, nomDuFichier, telechargerCsv } from "./export-csv.js?v=3";
+import { preparerMoteur, analyserPhotos } from "./moteur.js?v=4";
+import { preparerPhoto } from "./photos.js?v=4";
+import { construireConsignes } from "./consignes.js?v=4";
+import { nettoyer, nomDuFichier, telechargerCsv } from "./export-csv.js?v=4";
 
 // ===========================================================================
 // 0. Outils
@@ -53,8 +53,8 @@ el("retour").addEventListener("click", () => { if (PRECEDENT[ecranActuel]) aller
 // ===========================================================================
 let moteurPret = null;
 function chargerMoteur() {
-  el("etat-moteur").textContent = "⏳ Préparation du moteur de mesure…";
-  moteurPret = preparerMoteur((texte) => { el("etat-moteur").textContent = "⏳ " + texte; })
+  el("etat-moteur").textContent = "Préparation du moteur de mesure…";
+  moteurPret = preparerMoteur((texte) => { el("etat-moteur").textContent = "" + texte; })
     .then((duree) => { el("etat-moteur").textContent = `✔ Moteur de mesure prêt (${fr(duree)} s).`; return duree; })
     .catch((e) => { el("etat-moteur").textContent = "❌ Le moteur n'a pas pu être chargé : " + e.message; moteurPret = null; throw e; });
   moteurPret.catch(() => {});      // l'erreur est affichée ; on réessaiera au moment de l'analyse
@@ -132,7 +132,7 @@ function lireReglages() {
 async function lancerAnalyse() {
   if (!(photos.dos && photos.profil)) return;
   aller("analyse");
-  const afficherEtape = (texte) => { el("etat-analyse").textContent = "⏳ " + texte; };
+  const afficherEtape = (texte) => { el("etat-analyse").textContent = "" + texte; };
   afficherEtape("Chargement du moteur de mesure…");
   try {
     if (!moteurPret) chargerMoteur();           // le chargement avait échoué : on réessaie
