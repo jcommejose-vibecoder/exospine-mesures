@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!--
+  index.html — LA PAGE DU SITE
+  Il décrit le CONTENU (titres, textes, boutons). L'apparence est dans style.css,
+  le comportement dans js/app.js.
+
+  ÉTAPE 6 : le parcours complet de l'opérateur, en 8 écrans (un seul visible à la fois) :
+    1 Accueil · 2 Préparation · 3 Patient · 4 Photo de dos · 5 Photo de profil
+    6 Analyse · 7 Vérification · 8 Export
+  Chaque écran est une <section class="ecran" data-ecran="...">.
+  Les textes de préparation sont repris du guide de pose du kit V8 (Lisa Marino-Malaval).
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exospine — Mesures</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="carte">
+
+    <!-- Barre d'avancement (cachée sur l'accueil) -->
+    <div class="avancement" id="avancement" hidden>
+      <div class="avancement-haut">
+        <button class="retour" id="retour" type="button">← Retour</button>
+        <span id="avancement-texte"></span>
+      </div>
+      <div class="barre"><div class="barre-remplie" id="barre"></div></div>
+    </div>
+
+    <!-- ===================================================== 1. ACCUEIL -->
+    <section class="ecran" data-ecran="accueil">
+      <p class="surtitre">Projet Exospine</p>
+      <h1>Mesures du dos par photo</h1>
+      <p>Ce site mesure les <strong>14 dimensions du corps</strong> dont la CAO a besoin pour ajuster l'exosquelette,
+         à partir de <strong>deux photos</strong> : une de dos et une de profil. Il utilise l'algorithme V8 du pôle Vision.</p>
+      <p class="confidentiel">🔒 Les photos et le nom du patient <strong>ne quittent pas cet appareil</strong> :
+         l'analyse se fait dans le navigateur, rien n'est envoyé sur Internet ni conservé.</p>
+      <h2>Matériel</h2>
+      <ul>
+        <li>La feuille du kit imprimée à 100 % (page 1 : gommettes, page 2 : carte A1 collée sur un carton).</li>
+        <li>Un téléphone et un trépied (ou un appui stable), un fond uni : mur gris ou blanc, ou tissu vert.</li>
+        <li>Pour la personne : sous-vêtement, cheveux attachés, rien autour de la taille.</li>
+      </ul>
+      <p id="etat-moteur" class="etat-moteur" aria-live="polite"></p>
+      <button class="bouton" data-aller="preparation" type="button">Commencer</button>
+      <p><button class="lien" id="demo" type="button">Essayer avec les photos d'exemple</button></p>
+    </section>
+
+    <!-- ===================================================== 2. PRÉPARATION -->
+    <section class="ecran" data-ecran="preparation" hidden>
+      <h1>Préparer le kit et la pièce</h1>
+
+      <h2>1. Imprimer le kit</h2>
+      <p><a class="bouton secondaire" href="kit/feuille_gommettes_V8.pdf" download>📄 Télécharger la feuille du kit (PDF)</a></p>
+      <p>Imprimer en A4, <strong>taille réelle (100 %)</strong>, jamais « Ajuster à la page ».
+         Le cercle de contrôle doit mesurer <strong>20 mm</strong> et le carré noir de la carte <strong>80 mm</strong>.
+         Sinon, mesurer le carré noir à la règle et noter la valeur : elle se saisit à l'écran de vérification
+         (« Réglages avancés »).</p>
+
+      <h2>2. Installer la pièce</h2>
+      <figure class="illustration"><img src="kit/guide_installation.png" alt="Vue de dessus : la personne à 1 m du fond, la carte à côté d'elle dans son plan, le téléphone à environ 3 m"></figure>
+      <p class="legende">Vue de dessus : la personne à 1 m du fond, le téléphone à environ 3 m, la carte à côté d'elle, dans son plan.</p>
+      <ul>
+        <li>Lumière douce et uniforme : pas de spot sur le côté, pas de contre-jour.</li>
+        <li>Téléphone à hauteur du bassin, bien de face ; zoom léger plutôt que se rapprocher.</li>
+        <li>Rien d'autre que la personne et la carte devant le fond.</li>
+      </ul>
+
+      <h2>3. Coller les 9 gommettes du dos</h2>
+      <figure class="illustration"><img src="kit/guide_dos.png" alt="Emplacement des 9 gommettes du dos, GD1 à GD9"></figure>
+      <p class="legende">GD3, GD5 et GD7 à gauche sur la photo ; GD4, GD6 et GD8 en face, à droite.</p>
+      <div class="tableau-defile">
+        <table class="gommettes">
+          <thead><tr><th>Gommette</th><th>Couleur</th><th>Comment trouver le repère</th></tr></thead>
+          <tbody>
+            <tr><td>GD1</td><td><span class="pastille" style="background:#ffe600"></span>jaune</td><td>Tête penchée en avant : la vertèbre la plus saillante à la base du cou (C7).</td></tr>
+            <tr><td>GD2</td><td><span class="pastille" style="background:#ffe600"></span>jaune</td><td>Sur la colonne, à la hauteur de la pointe basse des omoplates, bras le long du corps (T7).</td></tr>
+            <tr><td>GD3, GD4</td><td><span class="pastille" style="background:#005aff"></span>bleu</td><td>Bord interne de chaque omoplate, un peu au-dessus de GD2.</td></tr>
+            <tr><td>GD5, GD6</td><td><span class="pastille" style="background:#005aff"></span>bleu</td><td>Les deux fossettes au-dessus des fesses (épines iliaques postéro-supérieures).</td></tr>
+            <tr><td>GD7, GD8</td><td><span class="pastille" style="background:#d200ff"></span>violet</td><td>Sur le dessus de chaque crête iliaque (l'os de la hanche), 2-3 cm en arrière du point le plus haut.</td></tr>
+            <tr><td>GD9</td><td><span class="pastille" style="background:#ffe600"></span>jaune</td><td>Haut du pli fessier, sur l'axe (abaisser le sous-vêtement de 3 à 5 cm avec l'accord de la personne). Facultative : sans elle, seule M13 manque.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Avant de continuer</h2>
+      <div class="cases">
+        <label><input type="checkbox"> Feuille imprimée à 100 % : cercle de 20 mm, carré noir de 80 mm</label>
+        <label><input type="checkbox"> Fond uni, lumière douce, téléphone sur trépied à environ 3 m</label>
+        <label><input type="checkbox"> Les 9 gommettes du dos sont collées (pas encore celles du profil)</label>
+      </div>
+      <button class="bouton" data-aller="patient" type="button">C'est prêt</button>
+    </section>
+
+    <!-- ===================================================== 3. PATIENT -->
+    <section class="ecran" data-ecran="patient" hidden>
+      <h1>Le patient</h1>
+      <p>Le nom et le prénom servent uniquement à nommer le fichier de mesures. Ils ne sont ni envoyés ni conservés.</p>
+      <div class="patient">
+        <label>Nom <input id="nom" type="text" autocomplete="off" spellcheck="false"></label>
+        <label>Prénom <input id="prenom" type="text" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <button class="bouton" id="valider-patient" data-aller="dos" type="button" disabled>Continuer</button>
+    </section>
+
+    <!-- ===================================================== 4. PHOTO DE DOS -->
+    <section class="ecran" data-ecran="dos" hidden>
+      <h1>Photo de dos</h1>
+      <ul>
+        <li>La carte A1 à côté de la personne, à hauteur du bassin, sans toucher le corps, au milieu de l'épaisseur du corps.</li>
+        <li>Bras écartés d'environ 30°, qui ne touchent ni le tronc ni les hanches.</li>
+        <li>Debout, droit, poids sur les deux pieds, regard devant.</li>
+        <li>Toutes les gommettes et la carte entièrement visibles, nettes.</li>
+      </ul>
+      <label class="depot" id="depot-dos">
+        <input type="file" id="fichier-dos" accept="image/png,.png" hidden>
+        <img class="apercu" id="apercu-dos" alt="" hidden>
+        <span class="depot-titre">Choisir ou déposer la photo de dos</span>
+        <span class="depot-info" id="info-dos">PNG uniquement</span>
+      </label>
+      <button class="bouton" id="valider-dos" data-aller="profil" type="button" disabled>Continuer</button>
+    </section>
+
+    <!-- ===================================================== 5. PHOTO DE PROFIL -->
+    <section class="ecran" data-ecran="profil" hidden>
+      <h1>Photo de profil</h1>
+      <p class="important">Coller les 2 gommettes de profil <strong>seulement maintenant</strong>, après la photo de dos :
+         sur le dos, le cyan serait pris pour une gommette bleue.</p>
+      <figure class="illustration"><img src="kit/guide_profil.png" alt="Emplacement des gommettes de profil GP1 et GP2"></figure>
+      <div class="tableau-defile">
+        <table class="gommettes">
+          <thead><tr><th>Gommette</th><th>Couleur</th><th>Où</th></tr></thead>
+          <tbody>
+            <tr><td>GP1</td><td><span class="pastille" style="background:#f01450"></span>rose-rouge</td><td>Sur le côté du tronc tourné vers le téléphone, à la hauteur de GD2 (T7).</td></tr>
+            <tr><td>GP2</td><td><span class="pastille" style="background:#00d7e6"></span>cyan</td><td>Sur le côté, à la hauteur des crêtes iliaques (GD7-GD8).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Même posture que pour la photo de dos ; bras levés vers l'avant ou croisés, qui ne cachent ni le ventre ni le dos.</li>
+        <li>La carte à côté de la personne, dans le plan de son flanc.</li>
+        <li>Peu importe de quel côté la personne regarde : V8 le détecte seul.</li>
+      </ul>
+      <label class="depot" id="depot-profil">
+        <input type="file" id="fichier-profil" accept="image/png,.png" hidden>
+        <img class="apercu" id="apercu-profil" alt="" hidden>
+        <span class="depot-titre">Choisir ou déposer la photo de profil</span>
+        <span class="depot-info" id="info-profil">PNG uniquement</span>
+      </label>
+      <button class="bouton" id="valider-profil" type="button" disabled>Analyser les photos</button>
+    </section>
+
+    <!-- ===================================================== 6. ANALYSE -->
+    <section class="ecran" data-ecran="analyse" hidden>
+      <h1>Analyse en cours</h1>
+      <div class="sablier" aria-hidden="true"></div>
+      <p id="etat-analyse" class="etat" aria-live="polite"></p>
+      <p class="aide">Cela prend en général de 5 à 30 secondes. Ne pas fermer la page.</p>
+    </section>
+
+    <!-- ===================================================== 7. VÉRIFICATION -->
+    <section class="ecran" data-ecran="verification" hidden>
+      <h1>Vérifier les résultats</h1>
+      <p id="etat" class="etat" aria-live="polite"></p>
+
+      <div id="r-controle"></div>
+
+      <h2>À faire</h2>
+      <div id="r-consignes"></div>
+
+      <h2>Ce que V8 a vu</h2>
+      <p class="aide">Chaque gommette doit porter son nom et chaque trait doit tomber au bon endroit.
+         Une ligne rouge signale une mesure à vérifier. Cliquer sur une image pour l'agrandir.</p>
+      <div class="images">
+        <figure>
+          <a id="lien-dos" target="_blank"><img id="img-dos" alt="Photo de dos annotée par V8"></a>
+          <figcaption>Dos</figcaption>
+        </figure>
+        <figure>
+          <a id="lien-profil" target="_blank"><img id="img-profil" alt="Photo de profil annotée par V8"></a>
+          <figcaption>Profil</figcaption>
+        </figure>
+      </div>
+      <div class="actions">
+        <button class="bouton secondaire" data-aller="dos" type="button">Reprendre la photo de dos</button>
+        <button class="bouton secondaire" data-aller="profil" type="button">Reprendre la photo de profil</button>
+      </div>
+
+      <h2>Les 14 mesures</h2>
+      <table>
+        <thead><tr><th>Code</th><th>Variable CAO</th><th>Valeur</th><th class="col-attendu">Attendu (CSV de Lisa)</th></tr></thead>
+        <tbody id="r-mesures"></tbody>
+      </table>
+
+      <details class="reglages">
+        <summary>Réglages avancés</summary>
+        <label>
+          Côté du carré noir de la carte, mesuré à la règle (cm)
+          <input id="taille-carte" type="number" step="0.1" min="1" max="30" value="8.0" inputmode="decimal">
+          <small>8,0 cm avec le kit V8. À changer seulement si la règle donne une autre valeur.</small>
+        </label>
+        <label>
+          Côté du dos sur la photo de profil
+          <select id="cote-dos">
+            <option value="">Automatique</option>
+            <option value="droite">À droite de la photo</option>
+            <option value="gauche">À gauche de la photo</option>
+          </select>
+          <small>À forcer seulement si V8 se trompe de côté.</small>
+        </label>
+        <button class="bouton secondaire" id="relancer" type="button">Relancer l'analyse avec ces réglages</button>
+      </details>
+
+      <dl class="chiffres">
+        <div><dt>Analyse (dos + profil)</dt><dd id="r-analyse">–</dd></div>
+        <div><dt>Échelle photo de dos</dt><dd id="r-echelle-dos">–</dd></div>
+        <div><dt>Échelle photo de profil</dt><dd id="r-echelle-profil">–</dd></div>
+      </dl>
+
+      <details class="bruts">
+        <summary>Messages d'origine de V8</summary>
+        <ul id="r-alertes"></ul>
+      </details>
+
+      <button class="bouton" data-aller="export" type="button">Continuer vers l'export</button>
+    </section>
+
+    <!-- ===================================================== 8. EXPORT -->
+    <section class="ecran" data-ecran="export" hidden>
+      <h1>Exporter pour Onshape</h1>
+      <p>Fichier au format de V8 (« Name,Value »), à importer tel quel dans Onshape (Variable Studio).
+         Le nom et le prénom ne figurent que dans le nom du fichier.</p>
+      <p class="nom-fichier" id="nom-fichier"></p>
+      <button id="telecharger" class="bouton" type="button" disabled>Télécharger le CSV</button>
+      <details class="apercu-csv">
+        <summary>Voir le contenu du fichier</summary>
+        <pre id="contenu-csv"></pre>
+      </details>
+      <hr>
+      <p>Mesure terminée ? Pour le patient suivant, tout est effacé de la page.</p>
+      <button id="nouveau" class="bouton secondaire" type="button">Nouveau patient</button>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

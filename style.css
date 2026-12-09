@@ -1,0 +1,270 @@
+/*
+  style.css — L'APPARENCE DU SITE
+  Chaque bloc dit : « pour tel élément de la page, applique tel style ».
+*/
+
+/* Les couleurs du site, définies une seule fois ici pour pouvoir les changer facilement.
+   Le vert reprend celui du kit patient V8 (#62BD8A). */
+:root {
+  --vert: #62BD8A;
+  --vert-fonce: #439B69;
+  --texte: #1f2a24;
+  --texte-doux: #5b6660;
+  --fond: #f4f7f5;
+  --carte: #ffffff;
+}
+
+/* Les mêmes couleurs, adaptées quand l'ordinateur est en mode sombre */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --texte: #e8efea;
+    --texte-doux: #a3b0a8;
+    --fond: #141a17;
+    --carte: #1e2622;
+  }
+}
+
+/* Toute la page : police du système, fond, contenu centré */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;   /* la carte commence en haut (elle peut être longue) */
+  justify-content: center;
+  padding: 32px 16px;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* Le cadre blanc au centre */
+.carte {
+  background: var(--carte);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  border-top: 6px solid var(--vert);
+}
+
+.surtitre {
+  margin: 0;
+  color: var(--vert-fonce);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 8px 0 16px;
+  font-size: 2rem;
+}
+
+.verification {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+/* ---------- Étape 1 : bouton, état, résultats ---------- */
+
+.carte { max-width: 720px; }
+
+h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+
+/* Le gros bouton vert */
+.bouton {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #fff;
+  background: var(--vert-fonce);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.bouton:hover { background: var(--vert); }
+.bouton:disabled { opacity: 0.5; cursor: wait; }
+
+.etat { min-height: 1.5em; font-weight: 500; }
+
+/* Les 4 chiffres clés, en grille (2 colonnes, 1 seule sur téléphone) */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+.chiffres div { background: var(--fond); border-radius: 10px; padding: 12px; }
+.chiffres dt { font-size: 0.8rem; color: var(--texte-doux); }
+.chiffres dd { margin: 4px 0 0; font-size: 1.2rem; font-weight: 600; }
+
+/* Le tableau des mesures (défile horizontalement sur petit écran) */
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid rgba(127, 127, 127, 0.25); white-space: nowrap; }
+th { color: var(--texte-doux); font-weight: 600; }
+td:nth-child(3), td:nth-child(4) { font-variant-numeric: tabular-nums; }
+
+ul { padding-left: 20px; font-size: 0.9rem; }
+
+/* ---------- Étape 2 : réglages avancés et images annotées ---------- */
+
+.reglages { margin: 16px 0 8px; font-size: 0.9rem; }
+.reglages summary { cursor: pointer; color: var(--texte-doux); font-weight: 600; }
+.reglages label { display: block; margin-top: 12px; }
+.reglages input, .reglages select {
+  display: block; margin-top: 4px; font: inherit; padding: 6px 8px;
+  border-radius: 8px; border: 1px solid rgba(127, 127, 127, 0.4);
+  background: var(--carte); color: var(--texte);
+}
+.reglages small { display: block; color: var(--texte-doux); margin-top: 2px; }
+
+.aide { font-size: 0.9rem; color: var(--texte-doux); margin-top: 0; }
+
+/* Les deux images côte à côte (l'une sous l'autre sur téléphone) */
+.images { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.images figure { margin: 0; }
+.images img { width: 100%; height: auto; border-radius: 10px; display: block; background: var(--fond); }
+.images figcaption { text-align: center; font-size: 0.85rem; color: var(--texte-doux); margin-top: 4px; }
+
+/* ---------- Étape 3 : zones d'import des photos ---------- */
+
+.depots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+
+/* Une zone d'import : cadre en pointillés, cliquable */
+.depot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 180px; padding: 16px; text-align: center; cursor: pointer;
+  border: 2px dashed rgba(127, 127, 127, 0.45); border-radius: 12px;
+  background: var(--fond); transition: border-color 0.15s, background 0.15s;
+}
+.depot:hover, .depot.survol { border-color: var(--vert); }
+.depot.survol { background: rgba(98, 189, 138, 0.12); }
+.depot.rempli { border-style: solid; border-color: var(--vert); }
+.depot-titre { font-weight: 600; }
+.depot-info { font-size: 0.85rem; color: var(--texte-doux); word-break: break-word; }
+.apercu { max-width: 100%; max-height: 220px; border-radius: 8px; }
+
+/* Bouton discret qui ressemble à un lien */
+.lien {
+  font: inherit; font-size: 0.9rem; background: none; border: none; padding: 0;
+  color: var(--vert-fonce); text-decoration: underline; cursor: pointer;
+}
+.lien:disabled { opacity: 0.5; cursor: wait; }
+
+/* Mesures hors plage ou manquantes, messages d'alerte : en rouge */
+tr.hors-plage td, tr.manquante td, li.alerte { color: #d03a3a; }
+tr.hors-plage td:nth-child(3)::after { content: " ⚠"; }
+
+/* ---------- Contrôle du plan de pose ---------- */
+
+.pastille { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 4px; vertical-align: -0.05em; border: 1px solid rgba(0, 0, 0, 0.25); }
+.controle-ok { color: var(--vert-fonce); font-size: 0.9rem; margin: 16px 0 0; }
+.controle-ko {
+  margin: 16px 0 0; padding: 12px 16px; border-radius: 10px;
+  background: rgba(208, 58, 58, 0.08); border: 2px solid #d03a3a; font-size: 0.9rem;
+}
+.controle-ko p { margin: 6px 0; }
+.controle-titre { color: #d03a3a; font-weight: 700; font-size: 1rem; }
+.controle-ko tr.ecart td { color: #d03a3a; font-weight: 600; }
+.controle-ko table { display: table; }                      /* pas de défilement : le texte passe à la ligne */
+.controle-ko th, .controle-ko td { white-space: normal; padding: 6px 6px; }
+.controle-ko td:last-child { white-space: nowrap; }
+
+/* ---------- Étape 4 : consignes pour l'opérateur ---------- */
+
+.consigne {
+  border-left: 5px solid var(--texte-doux); background: var(--fond);
+  border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 0.9rem;
+}
+.consigne p { margin: 4px 0; }
+.consigne-titre { font-weight: 700; font-size: 1rem; }
+.consigne-meta { font-size: 0.8rem; color: var(--texte-doux); }
+.consigne-source { font-size: 0.75rem; color: var(--texte-doux); font-style: italic; }
+.consigne.bloquant { border-left-color: #d03a3a; }
+.consigne.bloquant .consigne-titre { color: #d03a3a; }
+.consigne.verifier { border-left-color: #e08a00; }
+.consigne.verifier .consigne-titre { color: #b56f00; }
+.consigne.ok { border-left-color: var(--vert); }
+.consigne.ok .consigne-titre { color: var(--vert-fonce); }
+
+.bruts { margin-top: 24px; font-size: 0.9rem; }
+.bruts summary { cursor: pointer; color: var(--texte-doux); font-weight: 600; }
+.controle-manque { color: #b56f00; }
+
+/* ---------- Étape 5 : patient et export ---------- */
+
+.patient { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 0; }
+.patient label { font-size: 0.9rem; font-weight: 600; }
+.patient input {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-weight: 400;
+  padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(127, 127, 127, 0.45);
+  background: var(--carte); color: var(--texte);
+}
+.export { margin-top: 24px; padding: 16px; border-radius: 12px; background: var(--fond); }
+.export h2 { margin-top: 0; }
+.nom-fichier { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; word-break: break-all; }
+.apercu-csv { margin-top: 12px; font-size: 0.85rem; }
+.apercu-csv summary { cursor: pointer; color: var(--texte-doux); }
+.apercu-csv pre { background: var(--carte); padding: 10px; border-radius: 8px; overflow-x: auto; }
+
+/* ---------- Étape 6 : parcours en écrans ---------- */
+
+/* Barre d'avancement en haut de la carte */
+.avancement { margin-bottom: 16px; }
+.avancement-haut { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--texte-doux); }
+.retour { font: inherit; background: none; border: none; color: var(--vert-fonce); cursor: pointer; padding: 4px 0; font-weight: 600; }
+.retour[hidden] { visibility: hidden; display: inline; }
+.barre { height: 6px; background: var(--fond); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.barre-remplie { height: 100%; background: var(--vert); width: 0; transition: width 0.3s; }
+
+.ecran h1 { margin-top: 0; }
+.ecran > .bouton { margin-top: 20px; }
+
+/* Bouton secondaire (contour vert) — fonctionne aussi pour un lien <a> */
+.bouton.secondaire { background: transparent; color: var(--vert-fonce); border: 2px solid var(--vert); display: inline-block; text-decoration: none; }
+.bouton.secondaire:hover { background: rgba(98, 189, 138, 0.12); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Illustrations du guide (fond transparent, texte foncé : fond blanc même en mode sombre) */
+.illustration { margin: 12px 0 4px; background: #fff; border-radius: 10px; padding: 8px; }
+.illustration img { display: block; max-width: 100%; height: auto; margin: 0 auto; max-height: 360px; }
+.legende { font-size: 0.85rem; color: var(--texte-doux); margin-top: 4px; }
+
+/* Tableaux de gommettes : le texte passe à la ligne */
+.tableau-defile { overflow-x: auto; }
+table.gommettes { display: table; }
+table.gommettes td { white-space: normal; vertical-align: top; }
+table.gommettes td:first-child, table.gommettes td:nth-child(2) { white-space: nowrap; }
+
+.cases label { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; font-size: 0.95rem; cursor: pointer; }
+.cases input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--vert-fonce); flex-shrink: 0; }
+
+.confidentiel { background: rgba(98, 189, 138, 0.12); border-radius: 10px; padding: 10px 14px; font-size: 0.95rem; }
+.important { background: rgba(224, 138, 0, 0.12); border-left: 5px solid #e08a00; border-radius: 8px; padding: 10px 14px; }
+.etat-moteur { font-size: 0.85rem; color: var(--texte-doux); min-height: 1.2em; }
+
+.ecran .depot { margin: 16px 0 0; min-height: 200px; }
+
+/* Sablier animé pendant l'analyse */
+.sablier { width: 48px; height: 48px; margin: 24px auto; border-radius: 50%;
+           border: 5px solid var(--fond); border-top-color: var(--vert); animation: tourne 1s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sablier { animation-duration: 3s; } }
+[data-ecran="analyse"] { text-align: center; }
+
+hr { border: none; border-top: 1px solid rgba(127, 127, 127, 0.25); margin: 24px 0 8px; }
+
+/* ---------- Téléphone : pas de débordement horizontal ---------- */
+*, *::before, *::after { box-sizing: border-box; }   /* la marge intérieure est comprise dans la largeur */
+.carte { min-width: 0; }
+table.gommettes th { white-space: normal; }
+@media (max-width: 520px) {
+  body { padding: 12px; }
+  .carte { padding: 20px 16px; border-radius: 12px; }
+  h1 { font-size: 1.6rem; }
+}
