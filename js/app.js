@@ -9,10 +9,10 @@
 //   6. affichage des résultats (contrôle, consignes, images, mesures)
 //   7. export CSV et nouveau patient                  8. mode démonstration
 
-import { preparerMoteur, analyserPhotos } from "./moteur.js?v=4";
-import { preparerPhoto } from "./photos.js?v=4";
-import { construireConsignes } from "./consignes.js?v=4";
-import { nettoyer, nomDuFichier, telechargerCsv } from "./export-csv.js?v=4";
+import { preparerMoteur, analyserPhotos } from "./moteur.js?v=5";
+import { preparerPhoto } from "./photos.js?v=5";
+import { construireConsignes } from "./consignes.js?v=5";
+import { nettoyer, nomDuFichier, telechargerCsv } from "./export-csv.js?v=5";
 
 // ===========================================================================
 // 0. Outils

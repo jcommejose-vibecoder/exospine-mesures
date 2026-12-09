@@ -3,7 +3,7 @@
 //   preparerMoteur(...)  et  analyserPhotos(...)
 // et ce fichier s'occupe d'échanger les messages avec worker.js.
 
-const tache = new Worker(new URL("./worker.js?v=4", import.meta.url), { type: "module" });
+const tache = new Worker(new URL("./worker.js?v=5", import.meta.url), { type: "module" });
 
 let suiviEtape = () => {};   // fonction appelée à chaque étape (pour afficher la progression)
 let attente = null;          // la demande en cours : { reussir, echouer, attendu }
