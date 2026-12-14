@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-V8.py - Analyse posturale EXOSPINE (pôle Vision)
-================================================
+V8.py - Analyse posturale EXOSPINE (pôle Vision) - version 8.1
+==============================================================
 Calcule les 14 mesures du corps (M01 à M14) utilisées par la CAO, à partir
 de deux photos : une de DOS et une de PROFIL, chacune avec la carte ArUco A1.
 
@@ -21,7 +21,9 @@ Gommettes :
 
 Historique : V1-V5 (mai 2026), V6 (juin, 9 paires de couleurs, ArUco),
 V7 (juin, vraies photos du mannequin), V8 (déc., 14 mesures CAO :
-gommettes cherchées couleur par couleur, silhouette, verticale ArUco).
+gommettes cherchées couleur par couleur, silhouette, verticale ArUco),
+V8.1 (déc. : contrôle des gommettes en trop par rapport au kit, alerte
+nommant les mesures concernées ; problème constaté par J. Corre le 07/12).
 Auteur : Lisa Marino-Malaval - Centrale Lille, projet G1/G2 EXOSPINE.
 """
 
@@ -31,6 +33,8 @@ import math
 import csv
 import os
 import sys
+
+VERSION = "8.1"
 
 # ==========================================
 # 0. PARAMÈTRES
@@ -63,6 +67,17 @@ CORRIGER_PERSPECTIVE = True
 # Profil : côté où se trouve le DOS sur la photo de profil.
 # None = détection automatique (fesses), sinon "droite" ou "gauche".
 PROFIL_COTE_DOS = None
+
+# Kit V8 : nombre MAXIMUM de gommettes de chaque couleur sur chaque photo, et
+# mesures qui en dépendent. Au-delà, V8 pourrait en prendre une pour une autre
+# et donner une mesure plausible mais fausse : il le signale (V8.1).
+KIT = {
+    "jaune":  dict(photo="dos",    maxi=3, gommettes="GD1, GD2, GD9", mesures=["M01", "M02", "M07", "M13"]),
+    "bleu":   dict(photo="dos",    maxi=4, gommettes="GD3 à GD6",     mesures=["M02", "M03", "M04", "M05", "M06", "M13"]),
+    "violet": dict(photo="dos",    maxi=2, gommettes="GD7, GD8",      mesures=["M05", "M06", "M08", "M09"]),
+    "rose":   dict(photo="profil", maxi=1, gommettes="GP1",           mesures=["M10", "M14"]),
+    "cyan":   dict(photo="profil", maxi=1, gommettes="GP2",           mesures=["M11", "M12", "M14"]),
+}
 
 # Code -> (nom Onshape, unité, min, max) d'après le récapitulatif du PDF
 MESURES = {
@@ -424,11 +439,25 @@ def _select_pair(cands, axis_x, img_h, img_w):
     return sorted(best, key=lambda p: p[0])
 
 
-def identifier_dos(img, zone, mm_px, warns):
+def controler_kit(couleur, n, warns, comptes):
+    """V8.1 - Compare le nombre de gommettes trouvées au kit. En trop : alerte
+    qui nomme les mesures concernées (elles peuvent être fausses)."""
+    k = KIT[couleur]
+    comptes[couleur] = n
+    if n > k["maxi"]:
+        warns.append(f"Gommettes {couleur} en trop : {n} trouvées pour {k['maxi']} dans le kit ({k['gommettes']}). "
+                     f"Mesures {', '.join(k['mesures'])} peut-être fausses : retirer tout autre autocollant ou objet "
+                     f"de cette couleur et reprendre la photo.")
+
+
+def identifier_dos(img, zone, mm_px, warns, comptes=None):
     H, W = img.shape[:2]
     J = trouver_gommettes(img, "jaune", zone, mm_px)
     B = trouver_gommettes(img, "bleu", zone, mm_px)
     V = trouver_gommettes(img, "violet", zone, mm_px)
+    comptes = {} if comptes is None else comptes
+    for couleur, liste in (("jaune", J), ("bleu", B), ("violet", V)):
+        controler_kit(couleur, len(liste), warns, comptes)
     axis_x = float(np.median([c[0][0] for c in J[:6]])) if J else W / 2.0
     P = {}
 
@@ -482,10 +511,13 @@ def identifier_dos(img, zone, mm_px, warns):
     return P, axis_x
 
 
-def identifier_profil(img, zone, mm_px, warns):
+def identifier_profil(img, zone, mm_px, warns, comptes=None):
     P = {}
     R = trouver_gommettes(img, "rose", zone, mm_px)
     C = trouver_gommettes(img, "cyan", zone, mm_px)
+    comptes = {} if comptes is None else comptes
+    for couleur, liste in (("rose", R), ("cyan", C)):
+        controler_kit(couleur, len(liste), warns, comptes)
     if R:
         P["GP1"] = R[0][0]
     if C:
@@ -706,8 +738,16 @@ def _dessiner_bilan(disp, R, codes, warns):
         else:
             _label(disp, f"{code} {name} : --", (15, y), (0, 0, 255))
         y += int(34 * max(s, 0.6))
+    fs = max(0.5, 0.9 * s)
+    n_max = max(30, int((disp.shape[1] - 30) / (19 * fs)))      # caractères par ligne
     for w in warns:
-        _label(disp, w, (15, y), (230, 230, 230) if w.startswith("Info") else (0, 0, 255))
+        col = (230, 230, 230) if w.startswith("Info") else (0, 0, 255)
+        ligne = ""
+        for mot in w.split():                                    # retour à la ligne
+            if len(ligne) + len(mot) + 1 > n_max:
+                _label(disp, ligne, (15, y), col); y += int(30 * max(s, 0.6)); ligne = "  "
+            ligne = (ligne + " " + mot) if ligne.strip() else (ligne + mot)
+        _label(disp, ligne, (15, y), col)
         y += int(34 * max(s, 0.6))
 
 
@@ -761,36 +801,42 @@ def _contour(disp, mask):
     cv2.drawContours(disp, cnts, -1, (255, 255, 0), max(1, disp.shape[1] // 800))
 
 
+def _conforme(comptes):
+    """Vrai si aucune couleur ne dépasse le nombre de gommettes du kit."""
+    return all(n <= KIT[c]["maxi"] for c, n in comptes.items())
+
+
 def analyser_dos(img, taille_carte_cm=None):
     """Analyse une photo de dos. Retourne un dict :
     mesures, points, alertes, mm_px, angle, image (annotée), masque."""
     img, mm, mask, zone, angle, w = _preparer(img, "DOS", taille_carte_cm)
     disp = img.copy()
-    R, P = {}, {}
+    R, P, comptes = {}, {}, {}
     if mm:
-        P, axis_x = identifier_dos(img, zone, mm, w)
+        P, axis_x = identifier_dos(img, zone, mm, w, comptes)
         _contour(disp, mask)
         R = mesures_dos(img, mask, P, axis_x, mm, disp, w)
         _dessiner_points(disp, P)
     w += controle_plages(R)
     _dessiner_bilan(disp, R, CODES_DOS, w)
-    return dict(mesures=R, points=P, alertes=w, mm_px=mm, angle=angle, image=disp, masque=mask)
+    return dict(mesures=R, points=P, alertes=w, mm_px=mm, angle=angle, image=disp, masque=mask,
+                comptes=comptes, kit_conforme=_conforme(comptes))
 
 
 def analyser_profil(img, taille_carte_cm=None, mm_px_secours=None):
     """Analyse une photo de profil (même format de retour que analyser_dos)."""
     img, mm, mask, zone, angle, w = _preparer(img, "PROFIL", taille_carte_cm, mm_px_secours)
     disp = img.copy()
-    R, P, info = {}, {}, {}
+    R, P, info, comptes = {}, {}, {}, {}
     if mm:
-        P = identifier_profil(img, zone, mm, w)
+        P = identifier_profil(img, zone, mm, w, comptes)
         _contour(disp, mask)
         R = mesures_profil(img, mask, P, mm, disp, w, info)
         _dessiner_points(disp, P)
     w += controle_plages(R)
     _dessiner_bilan(disp, R, CODES_PROFIL, w)
     return dict(mesures=R, points=P, alertes=w, mm_px=mm, angle=angle, image=disp, masque=mask,
-                cote_dos=info.get("cote_dos"))
+                cote_dos=info.get("cote_dos"), comptes=comptes, kit_conforme=_conforme(comptes))
 
 
 def analyser(img_dos, img_profil, taille_carte_cm=None):
@@ -801,7 +847,7 @@ def analyser(img_dos, img_profil, taille_carte_cm=None):
 
 
 def process_patient_images(back_image_path, profile_image_path, out_dir=None):
-    print("Analyse du dossier patient (V8)...")
+    print(f"Analyse du dossier patient (V{VERSION})...")
     img_b = cv2.imread(back_image_path)
     img_p = cv2.imread(profile_image_path)
     if img_b is None or img_p is None:
