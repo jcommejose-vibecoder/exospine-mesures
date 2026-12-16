@@ -4,13 +4,14 @@
   Il décrit le CONTENU (titres, textes, boutons). L'apparence est dans style.css,
   le comportement dans js/app.js.
 
-  ÉTAPE 6 : le parcours complet de l'opérateur, en 8 écrans (un seul visible à la fois) :
-    1 Accueil · 2 Préparation · 3 Patient · 4 Photo de dos · 5 Photo de profil
-    6 Analyse · 7 Vérification · 8 Export
+  Deux espaces, choisis à l'accueil (un seul écran visible à la fois) :
+    PATIENT : préparation · identité · photo de dos · photo de profil · analyse
+              · contrôle (photos exploitables ?) · envoi du fichier dossier (.exospine)
+    PROFESSIONNEL : ouvrir un dossier · dossier (mesures, photos, CSV, réglages)
   Chaque écran est une <section class="ecran" data-ecran="...">.
-  Les textes de préparation sont repris du guide de pose du kit V8 (Lisa Marino-Malaval).
+  Les textes de préparation sont repris du guide de pose du kit.
 
-  « ?v=5 » après style.css et les fichiers .js : numéro de version. À augmenter à chaque
+  « ?v=6 » après style.css et les fichiers .js : numéro de version. À augmenter à chaque
   mise en ligne (ici, dans js/app.js et js/moteur.js), pour que les navigateurs
   rechargent les fichiers au lieu de garder l'ancienne version en mémoire.
 -->
@@ -19,7 +20,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exospine — Mesures</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
@@ -44,42 +45,45 @@
       <div class="barre"><div class="barre-remplie" id="barre"></div></div>
     </div>
 
-    <!-- ===================================================== 1. ACCUEIL -->
+    <!-- ===================================================== ACCUEIL : choix de l'espace -->
     <section class="ecran" data-ecran="accueil">
-      <p class="surtitre">Projet Exospine · Pôle Vision</p>
       <h1>Mesures du dos par photo</h1>
       <div class="resume">
-        <p>Ce site mesure les <strong>14 dimensions du corps</strong> dont la CAO a besoin pour ajuster l'exosquelette,
-           à partir de <strong>deux photos</strong> : une de dos et une de profil. Il utilise l'algorithme V8 du pôle Vision.</p>
+        <p>Les <strong>14 dimensions du corps</strong> nécessaires pour ajuster l'exosquelette,
+           à partir de <strong>deux photos</strong> : une de dos et une de profil.</p>
       </div>
-      <ul class="puces">
-        <li><strong>14</strong> mesures</li>
-        <li><strong>2</strong> photos</li>
-        <li><strong>100 %</strong> dans le navigateur</li>
-      </ul>
-      <p class="confidentiel"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><strong>Confidentialité.</strong> Les photos et le nom du patient <strong>ne quittent pas cet appareil</strong> :
-         l'analyse se fait dans le navigateur, rien n'est envoyé sur Internet ni conservé.</span></p>
+      <div class="choix">
+        <button class="choix-carte" data-aller="preparation" type="button">
+          <span class="choix-titre">Je suis patient</span>
+          <span class="choix-texte">Préparer le kit, prendre les deux photos et obtenir le fichier à envoyer au professionnel.</span>
+        </button>
+        <button class="choix-carte" data-aller="ouvrir" type="button">
+          <span class="choix-titre">Je suis professionnel</span>
+          <span class="choix-texte">Ouvrir le dossier reçu d'un patient : mesures, photos et fichier CSV pour Onshape.</span>
+        </button>
+      </div>
+      <p class="confidentiel"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><strong>Confidentialité.</strong> Les photos et le nom <strong>ne quittent pas cet appareil</strong> :
+         rien n'est envoyé sur Internet ni conservé par le site.</span></p>
+    </section>
+
+    <!-- ===================================================== 2. PRÉPARATION -->
+    <section class="ecran" data-ecran="preparation" hidden>
+      <h1>Préparer le kit et la pièce</h1>
       <h2>Matériel</h2>
       <ul>
         <li>La feuille du kit imprimée à 100 % (page 1 : gommettes, page 2 : carte A1 collée sur un carton).</li>
         <li>Un téléphone et un trépied (ou un appui stable), un fond uni : mur gris ou blanc, ou tissu vert.</li>
         <li>Pour la personne : sous-vêtement, cheveux attachés, rien autour de la taille.</li>
       </ul>
-      <p id="etat-moteur" class="etat-moteur" aria-live="polite"></p>
-      <button class="bouton" data-aller="preparation" type="button">Commencer</button>
       <p><button class="lien" id="demo" type="button">Essayer avec les photos d'exemple</button></p>
-    </section>
-
-    <!-- ===================================================== 2. PRÉPARATION -->
-    <section class="ecran" data-ecran="preparation" hidden>
-      <h1>Préparer le kit et la pièce</h1>
 
       <h2>1. Imprimer le kit</h2>
       <p><a class="bouton secondaire" href="kit/feuille_gommettes_V8.pdf" download>Télécharger la feuille du kit (PDF)</a></p>
       <p>Imprimer en A4, <strong>taille réelle (100 %)</strong>, jamais « Ajuster à la page ».
          Le cercle de contrôle doit mesurer <strong>20 mm</strong> et le carré noir de la carte <strong>80 mm</strong>.
-         Sinon, mesurer le carré noir à la règle et noter la valeur : elle se saisit à l'écran de vérification
-         (« Réglages avancés »).</p>
+         Sinon, mesurer le carré noir à la règle et indiquer la valeur ici :</p>
+      <label class="champ-court">Côté du carré noir (cm)
+        <input id="taille-carte" type="number" step="0.1" min="1" max="30" value="8.0" inputmode="decimal"></label>
 
       <h2>2. Installer la pièce</h2>
       <figure class="illustration"><img src="kit/guide_installation.png" alt="Vue de dessus : la personne à 1 m du fond, la carte à côté d'elle dans son plan, le téléphone à environ 3 m">
@@ -118,8 +122,8 @@
 
     <!-- ===================================================== 3. PATIENT -->
     <section class="ecran" data-ecran="patient" hidden>
-      <h1>Le patient</h1>
-      <p>Le nom et le prénom servent uniquement à nommer le fichier de mesures. Ils ne sont ni envoyés ni conservés.</p>
+      <h1>Vos nom et prénom</h1>
+      <p>Ils servent uniquement à nommer le fichier envoyé au professionnel.</p>
       <div class="patient">
         <label>Nom <input id="nom" type="text" autocomplete="off" spellcheck="false"></label>
         <label>Prénom <input id="prenom" type="text" autocomplete="off" spellcheck="false"></label>
@@ -164,7 +168,7 @@
       <ul>
         <li>Même posture que pour la photo de dos ; bras levés vers l'avant ou croisés, qui ne cachent ni le ventre ni le dos.</li>
         <li>La carte à côté de la personne, dans le plan de son flanc.</li>
-        <li>Peu importe de quel côté la personne regarde : V8 le détecte seul.</li>
+        <li>Peu importe de quel côté la personne regarde.</li>
       </ul>
       <label class="depot" id="depot-profil">
         <input type="file" id="fichier-profil" accept="image/png,.png" hidden>
@@ -183,91 +187,109 @@
       <p class="aide">Cela prend en général de 5 à 30 secondes. Ne pas fermer la page.</p>
     </section>
 
-    <!-- ===================================================== 7. VÉRIFICATION -->
-    <section class="ecran" data-ecran="verification" hidden>
-      <h1>Vérifier les résultats</h1>
+    <!-- ===================================================== 7. CONTRÔLE (patient) -->
+    <section class="ecran" data-ecran="controle" hidden>
+      <h1>Contrôle des photos</h1>
       <p id="etat" class="etat" aria-live="polite"></p>
-
       <div id="r-controle"></div>
-
-      <h2>À faire</h2>
       <div id="r-consignes"></div>
-
-      <h2>Ce que V8 a vu</h2>
-      <p class="aide">Chaque gommette doit porter son nom et chaque trait doit tomber au bon endroit.
-         Une ligne rouge signale une mesure à vérifier. Cliquer sur une image pour l'agrandir.</p>
-      <div class="images">
-        <figure>
-          <a id="lien-dos" target="_blank"><img id="img-dos" alt="Photo de dos annotée par V8"></a>
-          <figcaption>Photo de dos annotée par V8.</figcaption>
-        </figure>
-        <figure>
-          <a id="lien-profil" target="_blank"><img id="img-profil" alt="Photo de profil annotée par V8"></a>
-          <figcaption>Photo de profil annotée par V8.</figcaption>
-        </figure>
-      </div>
+      <details class="bruts">
+        <summary>Voir les photos annotées</summary>
+        <div class="images">
+          <figure><a id="lien-dos" target="_blank"><img id="img-dos" alt="Photo de dos annotée"></a></figure>
+          <figure><a id="lien-profil" target="_blank"><img id="img-profil" alt="Photo de profil annotée"></a></figure>
+        </div>
+      </details>
       <div class="actions">
         <button class="bouton secondaire" data-aller="dos" type="button">Reprendre la photo de dos</button>
         <button class="bouton secondaire" data-aller="profil" type="button">Reprendre la photo de profil</button>
       </div>
+      <button class="bouton" data-aller="envoi" type="button">Continuer</button>
+    </section>
+
+    <!-- ===================================================== 8. ENVOI (patient) -->
+    <section class="ecran" data-ecran="envoi" hidden>
+      <h1>Envoyer au professionnel</h1>
+      <p>Téléchargez ce fichier et envoyez-le à votre professionnel (par mail ou messagerie sécurisée).
+         Il contient les mesures et les photos.</p>
+      <p class="nom-fichier" id="nom-fichier"></p>
+      <button id="telecharger" class="bouton" type="button" disabled>Télécharger le fichier</button>
+      <hr>
+      <button id="nouveau" class="bouton secondaire" type="button">Recommencer avec une autre personne</button>
+    </section>
+
+    <!-- ===================================================== PRO 1. OUVRIR UN DOSSIER -->
+    <section class="ecran" data-ecran="ouvrir" hidden>
+      <h1>Ouvrir un dossier patient</h1>
+      <p>Le fichier <strong>.exospine</strong> envoyé par le patient.</p>
+      <label class="depot" id="depot-dossier">
+        <input type="file" id="fichier-dossier" accept=".exospine,.zip" hidden>
+        <span class="depot-titre">Choisir ou déposer le dossier</span>
+        <span class="depot-info" id="info-dossier">Fichier .exospine</span>
+      </label>
+    </section>
+
+    <!-- ===================================================== PRO 2. DOSSIER -->
+    <section class="ecran" data-ecran="dossier" hidden>
+      <p class="surtitre" id="p-date"></p>
+      <h1 id="p-patient"></h1>
+      <p id="p-etat" class="etat" aria-live="polite"></p>
+
+      <div class="actions-pro">
+        <button id="p-csv" class="bouton" type="button">Télécharger le CSV</button>
+        <button id="p-photos" class="bouton secondaire" type="button">Télécharger les photos</button>
+      </div>
+
+      <div id="p-controle"></div>
 
       <h2>Les 14 mesures</h2>
       <div class="tableau-defile"><table>
-        <thead><tr><th>Code</th><th>Variable CAO</th><th>Valeur</th><th class="col-attendu">Attendu (CSV de Lisa)</th></tr></thead>
-        <tbody id="r-mesures"></tbody>
+        <thead><tr><th>Code</th><th>Variable CAO</th><th>Valeur</th></tr></thead>
+        <tbody id="p-mesures"></tbody>
       </table></div>
+
+      <h2>Photos annotées</h2>
+      <p class="aide">Chaque gommette doit porter son nom et chaque trait tomber au bon endroit. Cliquer pour agrandir.</p>
+      <div class="images">
+        <figure><a id="p-lien-dos" target="_blank"><img id="p-img-dos" alt="Photo de dos annotée"></a></figure>
+        <figure><a id="p-lien-profil" target="_blank"><img id="p-img-profil" alt="Photo de profil annotée"></a></figure>
+      </div>
+
+      <h2>Points à vérifier</h2>
+      <div id="p-consignes"></div>
 
       <details class="reglages">
         <summary>Réglages avancés</summary>
         <label>
           Côté du carré noir de la carte, mesuré à la règle (cm)
-          <input id="taille-carte" type="number" step="0.1" min="1" max="30" value="8.0" inputmode="decimal">
-          <small>8,0 cm avec le kit V8. À changer seulement si la règle donne une autre valeur.</small>
+          <input id="p-taille-carte" type="number" step="0.1" min="1" max="30" value="8.0" inputmode="decimal">
         </label>
         <label>
           Côté du dos sur la photo de profil
-          <select id="cote-dos">
+          <select id="p-cote-dos">
             <option value="">Automatique</option>
             <option value="droite">À droite de la photo</option>
             <option value="gauche">À gauche de la photo</option>
           </select>
-          <small>À forcer seulement si V8 se trompe de côté.</small>
         </label>
-        <button class="bouton secondaire" id="relancer" type="button">Relancer l'analyse avec ces réglages</button>
+        <button class="bouton secondaire" id="p-relancer" type="button">Relancer l'analyse avec ces réglages</button>
+        <p id="p-etat-relance" class="aide" aria-live="polite"></p>
       </details>
 
       <dl class="chiffres">
-        <div><dt>Analyse (dos + profil)</dt><dd id="r-analyse">–</dd></div>
-        <div><dt>Échelle photo de dos</dt><dd id="r-echelle-dos">–</dd></div>
-        <div><dt>Échelle photo de profil</dt><dd id="r-echelle-profil">–</dd></div>
+        <div><dt>Échelle photo de dos</dt><dd id="p-echelle-dos">–</dd></div>
+        <div><dt>Échelle photo de profil</dt><dd id="p-echelle-profil">–</dd></div>
       </dl>
 
       <details class="bruts">
-        <summary>Messages d'origine de V8</summary>
-        <ul id="r-alertes"></ul>
+        <summary>Messages techniques</summary>
+        <ul id="p-alertes"></ul>
       </details>
 
-      <button class="bouton" data-aller="export" type="button">Continuer vers l'export</button>
-    </section>
-
-    <!-- ===================================================== 8. EXPORT -->
-    <section class="ecran" data-ecran="export" hidden>
-      <h1>Exporter pour Onshape</h1>
-      <p>Fichier au format de V8 (« Name,Value »), à importer tel quel dans Onshape (Variable Studio).
-         Le nom et le prénom ne figurent que dans le nom du fichier.</p>
-      <p class="nom-fichier" id="nom-fichier"></p>
-      <button id="telecharger" class="bouton" type="button" disabled>Télécharger le CSV</button>
-      <details class="apercu-csv">
-        <summary>Voir le contenu du fichier</summary>
-        <pre id="contenu-csv"></pre>
-      </details>
-      <hr>
-      <p>Mesure terminée ? Pour le patient suivant, tout est effacé de la page.</p>
-      <button id="nouveau" class="bouton secondaire" type="button">Nouveau patient</button>
+      <button class="bouton secondaire" data-aller="ouvrir" type="button">Ouvrir un autre dossier</button>
     </section>
   </main>
-  <footer class="pied">Projet Exospine · Pôle Vision · Algorithme V8 (L. Marino-Malaval)</footer>
 
-  <script type="module" src="js/app.js?v=5"></script>
+  <script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>

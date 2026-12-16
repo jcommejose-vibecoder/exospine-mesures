@@ -190,11 +190,11 @@ figcaption { font-size: 0.8rem; color: var(--encre-douce); margin-top: 0.7em; te
 /* ---------- Formulaires ---------- */
 .patient { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 1.4em 0 0; }
 .patient label { font-size: 0.82rem; color: var(--encre-douce); }
-.patient input, .reglages input, .reglages select {
+.patient input, .champ-court input, .reglages input, .reglages select {
   display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 1.05rem; color: var(--encre);
   padding: 14px 16px; border-radius: 12px; border: 1px solid var(--trait); background: var(--fond);
 }
-.patient input:focus, .reglages input:focus, .reglages select:focus { outline: none; border-color: var(--lien); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lien) 25%, transparent); }
+.patient input:focus, .champ-court input:focus, .reglages input:focus, .reglages select:focus { outline: none; border-color: var(--lien); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lien) 25%, transparent); }
 .reglages input, .reglages select { max-width: 280px; }
 
 .cases label { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0; cursor: pointer; }
@@ -249,3 +249,23 @@ summary:hover { text-decoration: underline; }
   .puces { gap: 12px 32px; }
   .puces strong { font-size: 1.9rem; }
 }
+
+/* ---------- Accueil : choix de l'espace ---------- */
+.choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 2em 0; }
+.choix-carte {
+  display: flex; flex-direction: column; gap: 8px; text-align: left;
+  font: inherit; color: inherit; background: var(--gris); border: 2px solid transparent;
+  border-radius: 18px; padding: 24px 22px; cursor: pointer;
+}
+.choix-carte:hover, .choix-carte:focus-visible { border-color: var(--bleu); outline: none; }
+.choix-titre { font-family: var(--police-titre); font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; }
+.choix-titre::after { content: " ›"; color: var(--lien); }
+.choix-texte { font-size: 0.94rem; color: var(--encre-douce); }
+
+/* Champ court (taille de la carte, écran de préparation) */
+.champ-court { display: block; font-size: 0.94rem; margin: 0.5em 0 1em; }
+.champ-court input { display: block; max-width: 140px; margin-top: 4px; }
+
+/* Espace professionnel : boutons de téléchargement */
+.actions-pro { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 1.2em 0 1.6em; }
+.actions-pro .bouton { margin: 0; }

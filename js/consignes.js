@@ -55,7 +55,7 @@ export function construireConsignes(alertes) {
         titre: `Carte A1 introuvable sur la photo de ${photo}`,
         texte: "La carte doit être entière, nette, sans reflet, et assez grande sur la photo. " +
                "Elle se place à côté de la personne, dans son plan." +
-               (secours ? " En attendant, V8 a réutilisé l'échelle de la photo de dos, sans corriger la verticale : mieux vaut reprendre la photo." : ""),
+               (secours ? " En attendant, l'échelle de la photo de dos a été réutilisée, sans corriger la verticale : mieux vaut reprendre la photo." : ""),
         source: "LISEZMOI · Guide de pose",
       }, msg);
     }
@@ -81,7 +81,7 @@ export function construireConsignes(alertes) {
         titre: `Gommette${paire ? "s" : ""} ${noms} non trouvée${paire ? "s" : ""} (${info.couleur || "?"})`,
         texte: "Vérifier qu'elle est visible et bien collée ; éviter les ombres fortes." +
                (info.ou ? ` Emplacement : ${info.ou}` : "") +
-               (paire ? " V8 cherche ces gommettes par paire : les deux doivent être visibles." : "") +
+               (paire ? " Ces gommettes vont par paire : les deux doivent être visibles." : "") +
                (g.startsWith("GP") ? " Les gommettes de profil se collent après la photo de dos." : ""),
         source: "LISEZMOI · Guide de pose",
       }, msg);
@@ -115,7 +115,7 @@ export function construireConsignes(alertes) {
         niveau: "verifier", photo: "dos",
         titre: "Le corps est coupé par le bord de la photo de dos",
         texte: "Le corps doit être entier sur la photo, avec de la marge sous le bassin " +
-               "(V8 regarde jusqu'à 25 cm sous les crêtes). Téléphone à environ 3 m, à hauteur du bassin ; " +
+               "(jusqu'à 25 cm sous les crêtes). Téléphone à environ 3 m, à hauteur du bassin ; " +
                "zoom léger plutôt que se rapprocher.",
         source: "Message de V8 · Guide de pose",
       }, msg, [m[1]]);
@@ -124,7 +124,7 @@ export function construireConsignes(alertes) {
       ajouter("cadrage-profil", {
         niveau: "verifier", photo: "profil",
         titre: "Le bas du dos n'est pas visible sur la photo de profil",
-        texte: "V8 doit voir le bord du dos de 4 à 10 cm sous GP2 : le corps doit être entier sur la photo, " +
+        texte: "Le bord du dos doit être visible de 4 à 10 cm sous GP2 : le corps doit être entier sur la photo, " +
                "et les bras ne doivent cacher ni le ventre ni le dos.",
         source: "Message de V8 · Guide de pose",
       }, msg, ["M12"]);
@@ -156,7 +156,7 @@ export function construireConsignes(alertes) {
         titre: "Valeurs inhabituelles (hors plage)",
         texte: "Vérifier l'image annotée : chaque trait doit tomber au bon endroit. " +
                "Contrôler aussi la taille de la carte : le carré noir doit mesurer 8,0 cm à la règle " +
-               "(sinon, saisir la valeur mesurée dans « Réglages avancés »).",
+               "(sinon, indiquer la valeur mesurée).",
         source: "LISEZMOI · Guide de pose",
       }, msg, [m[1]]);
     }
@@ -164,7 +164,7 @@ export function construireConsignes(alertes) {
     else if ((m = msg.match(/^Info : dos détecté à (\w+)/))) {
       ajouter("cote-dos", {
         niveau: "info", photo: "profil",
-        titre: `Sur la photo de profil, V8 a trouvé le dos à ${m[1]}`,
+        titre: `Sur la photo de profil, le dos a été détecté à ${m[1]}`,
         texte: "Si c'est faux, choisir le bon côté dans « Réglages avancés » (Côté du dos) puis relancer l'analyse.",
         source: "LISEZMOI",
       }, msg);
@@ -174,7 +174,7 @@ export function construireConsignes(alertes) {
       ajouter("ambiguite", {
         niveau: "verifier", photo: "dos",
         titre: "Gommettes du dos difficiles à identifier",
-        texte: "V8 a dû deviner quelle gommette est laquelle. Vérifier sur l'image annotée que chaque nom " +
+        texte: "L'identification des gommettes est incertaine. Vérifier sur l'image annotée que chaque nom " +
                "(GD1, GD2…) est sur la bonne gommette, et que toutes les gommettes du guide de pose sont collées et visibles.",
         source: "Message de V8 · Guide de pose",
       }, msg);
@@ -182,7 +182,7 @@ export function construireConsignes(alertes) {
     // --- Message inconnu : on l'affiche tel quel -------------------------------
     else {
       ajouter("inconnu-" + msg, {
-        niveau: "verifier", photo: "", titre: "Message de V8", texte: msg, source: "Message de V8",
+        niveau: "verifier", photo: "", titre: "Message de l'analyse", texte: msg, source: "Message de V8",
       }, msg);
     }
   }

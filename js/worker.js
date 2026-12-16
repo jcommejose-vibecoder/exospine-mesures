@@ -42,7 +42,7 @@ async function charger() {
   dire("etape", { texte: "Chargement d'OpenCV et NumPy…" });
   await pyodide.loadPackage(["numpy", "opencv-python"]);
 
-  dire("etape", { texte: "Chargement de V8…" });
+  dire("etape", { texte: "Chargement du moteur de mesure…" });
   for (const fichier of ["V8.py", "rapide.py", "pont.py"]) {
     const reponse = await fetch(new URL("../python/" + fichier, import.meta.url), { cache: "no-cache" });   // toujours la dernière version publiée
     if (!reponse.ok) throw new Error("Fichier introuvable : python/" + fichier);
@@ -56,7 +56,7 @@ async function charger() {
 // Lance l'analyse d'un patient
 async function analyser({ dos, profil, tailleCarteCm = null, coteDos = null }) {
   await preparer();
-  dire("etape", { texte: "Analyse des photos par V8…" });
+  dire("etape", { texte: "Analyse des photos…" });
   const resultatPy = pont.analyser(new Uint8Array(dos), new Uint8Array(profil), tailleCarteCm, coteDos);
   const resultat = resultatPy.toJs({ dict_converter: Object.fromEntries });
   resultatPy.destroy();     // libère la mémoire côté Python
